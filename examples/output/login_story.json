@@ -1,0 +1,532 @@
+{
+  "story": {
+    "title": "REST API user authentication",
+    "narrative": "As an API client of the account service\nI want to exchange a user's email and password for an access token\nSo that I can call protected endpoints on the user's behalf",
+    "acceptance_criteria": [
+      {
+        "id": "AC-1",
+        "text": "POST /auth/login with a registered email and correct password returns 200 and a JWT access token"
+      },
+      {
+        "id": "AC-2",
+        "text": "The access token expires after 15 minutes and is then rejected with 401"
+      },
+      {
+        "id": "AC-3",
+        "text": "A wrong password or unknown email returns 401 with the same generic error message"
+      },
+      {
+        "id": "AC-4",
+        "text": "After 5 consecutive failed attempts the account is locked for 15 minutes"
+      },
+      {
+        "id": "AC-5",
+        "text": "Protected endpoints return 401 when the Authorization header is missing or malformed"
+      },
+      {
+        "id": "AC-6",
+        "text": "A refresh token can be exchanged for a new access token exactly once"
+      }
+    ],
+    "notes": ""
+  },
+  "suite": {
+    "feature_name": "REST API user authentication",
+    "feature_description": "As an API client of the account service\nI want to exchange a user's email and password for an access token\nSo that I can call protected endpoints on the user's behalf",
+    "scenarios": [
+      {
+        "name": "AC-1 — POST /auth/login with a registered email and correct passwo…",
+        "type": "positive",
+        "priority": "high",
+        "covers": [
+          "AC-1"
+        ],
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "the preconditions for AC-1 are met"
+          },
+          {
+            "keyword": "When",
+            "text": "the user completes the flow described in AC-1"
+          },
+          {
+            "keyword": "Then",
+            "text": "POST /auth/login with a registered email and correct password returns 200 and a JWT access token"
+          }
+        ],
+        "examples": null
+      },
+      {
+        "name": "AC-1 — rule holds when the flow is attempted incorrectly",
+        "type": "negative",
+        "priority": "medium",
+        "covers": [
+          "AC-1"
+        ],
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "the preconditions for AC-1 are not met"
+          },
+          {
+            "keyword": "When",
+            "text": "the user attempts the flow described in AC-1"
+          },
+          {
+            "keyword": "Then",
+            "text": "the attempt is rejected with an error message"
+          },
+          {
+            "keyword": "And",
+            "text": "no state is changed"
+          }
+        ],
+        "examples": null
+      },
+      {
+        "name": "AC-2 — The access token expires after 15 minutes and is then rejec…",
+        "type": "positive",
+        "priority": "high",
+        "covers": [
+          "AC-2"
+        ],
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "the preconditions for AC-2 are met"
+          },
+          {
+            "keyword": "When",
+            "text": "the user completes the flow described in AC-2"
+          },
+          {
+            "keyword": "Then",
+            "text": "the access token expires after 15 minutes and is then rejected with 401"
+          }
+        ],
+        "examples": null
+      },
+      {
+        "name": "AC-2 — rule holds when the flow is attempted incorrectly",
+        "type": "negative",
+        "priority": "medium",
+        "covers": [
+          "AC-2"
+        ],
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "the preconditions for AC-2 are not met"
+          },
+          {
+            "keyword": "When",
+            "text": "the user attempts the flow described in AC-2"
+          },
+          {
+            "keyword": "Then",
+            "text": "the attempt is rejected with an error message"
+          },
+          {
+            "keyword": "And",
+            "text": "no state is changed"
+          }
+        ],
+        "examples": null
+      },
+      {
+        "name": "AC-3 — A wrong password or unknown email returns 401 with the same…",
+        "type": "positive",
+        "priority": "high",
+        "covers": [
+          "AC-3"
+        ],
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "the preconditions for AC-3 are met"
+          },
+          {
+            "keyword": "When",
+            "text": "the user completes the flow described in AC-3"
+          },
+          {
+            "keyword": "Then",
+            "text": "a wrong password or unknown email returns 401 with the same generic error message"
+          }
+        ],
+        "examples": null
+      },
+      {
+        "name": "AC-3 — rule holds when the flow is attempted incorrectly",
+        "type": "negative",
+        "priority": "medium",
+        "covers": [
+          "AC-3"
+        ],
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "the preconditions for AC-3 are not met"
+          },
+          {
+            "keyword": "When",
+            "text": "the user attempts the flow described in AC-3"
+          },
+          {
+            "keyword": "Then",
+            "text": "the attempt is rejected with an error message"
+          },
+          {
+            "keyword": "And",
+            "text": "no state is changed"
+          }
+        ],
+        "examples": null
+      },
+      {
+        "name": "AC-4 — After 5 consecutive failed attempts the account is locked f…",
+        "type": "positive",
+        "priority": "high",
+        "covers": [
+          "AC-4"
+        ],
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "the preconditions for AC-4 are met"
+          },
+          {
+            "keyword": "When",
+            "text": "the user completes the flow described in AC-4"
+          },
+          {
+            "keyword": "Then",
+            "text": "after 5 consecutive failed attempts the account is locked for 15 minutes"
+          }
+        ],
+        "examples": null
+      },
+      {
+        "name": "AC-4 — rule holds when the flow is attempted incorrectly",
+        "type": "negative",
+        "priority": "medium",
+        "covers": [
+          "AC-4"
+        ],
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "the preconditions for AC-4 are not met"
+          },
+          {
+            "keyword": "When",
+            "text": "the user attempts the flow described in AC-4"
+          },
+          {
+            "keyword": "Then",
+            "text": "the attempt is rejected with an error message"
+          },
+          {
+            "keyword": "And",
+            "text": "no state is changed"
+          }
+        ],
+        "examples": null
+      },
+      {
+        "name": "AC-5 — Protected endpoints return 401 when the Authorization heade…",
+        "type": "positive",
+        "priority": "high",
+        "covers": [
+          "AC-5"
+        ],
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "the preconditions for AC-5 are met"
+          },
+          {
+            "keyword": "When",
+            "text": "the user completes the flow described in AC-5"
+          },
+          {
+            "keyword": "Then",
+            "text": "protected endpoints return 401 when the Authorization header is missing or malformed"
+          }
+        ],
+        "examples": null
+      },
+      {
+        "name": "AC-5 — rule holds when the flow is attempted incorrectly",
+        "type": "negative",
+        "priority": "medium",
+        "covers": [
+          "AC-5"
+        ],
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "the preconditions for AC-5 are not met"
+          },
+          {
+            "keyword": "When",
+            "text": "the user attempts the flow described in AC-5"
+          },
+          {
+            "keyword": "Then",
+            "text": "the attempt is rejected with an error message"
+          },
+          {
+            "keyword": "And",
+            "text": "no state is changed"
+          }
+        ],
+        "examples": null
+      },
+      {
+        "name": "AC-6 — A refresh token can be exchanged for a new access token exa…",
+        "type": "positive",
+        "priority": "high",
+        "covers": [
+          "AC-6"
+        ],
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "the preconditions for AC-6 are met"
+          },
+          {
+            "keyword": "When",
+            "text": "the user completes the flow described in AC-6"
+          },
+          {
+            "keyword": "Then",
+            "text": "a refresh token can be exchanged for a new access token exactly once"
+          }
+        ],
+        "examples": null
+      },
+      {
+        "name": "AC-6 — rule holds when the flow is attempted incorrectly",
+        "type": "negative",
+        "priority": "medium",
+        "covers": [
+          "AC-6"
+        ],
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "the preconditions for AC-6 are not met"
+          },
+          {
+            "keyword": "When",
+            "text": "the user attempts the flow described in AC-6"
+          },
+          {
+            "keyword": "Then",
+            "text": "the attempt is rejected with an error message"
+          },
+          {
+            "keyword": "And",
+            "text": "no state is changed"
+          }
+        ],
+        "examples": null
+      },
+      {
+        "name": "Repeating the action in quick succession applies it once",
+        "type": "edge_case",
+        "priority": "medium",
+        "covers": [
+          "AC-1"
+        ],
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "the user is ready to complete \"REST API user authentication\""
+          },
+          {
+            "keyword": "When",
+            "text": "the user triggers the same action twice within 1 second"
+          },
+          {
+            "keyword": "Then",
+            "text": "the action is applied exactly once"
+          },
+          {
+            "keyword": "And",
+            "text": "the second request receives the same result as the first"
+          }
+        ],
+        "examples": null
+      },
+      {
+        "name": "Unauthenticated access is rejected",
+        "type": "security",
+        "priority": "high",
+        "covers": [
+          "AC-1"
+        ],
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "a client without a valid session or token"
+          },
+          {
+            "keyword": "When",
+            "text": "the client calls the \"REST API user authentication\" flow directly"
+          },
+          {
+            "keyword": "Then",
+            "text": "access is denied with an authentication error"
+          },
+          {
+            "keyword": "And",
+            "text": "no data from any account is returned"
+          }
+        ],
+        "examples": null
+      },
+      {
+        "name": "A user cannot act on another user's resources",
+        "type": "security",
+        "priority": "high",
+        "covers": [
+          "AC-1"
+        ],
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "user \"alice\" is signed in"
+          },
+          {
+            "keyword": "And",
+            "text": "a resource owned by user \"bob\" exists"
+          },
+          {
+            "keyword": "When",
+            "text": "alice repeats the flow with bob's resource identifier"
+          },
+          {
+            "keyword": "Then",
+            "text": "access is denied with an authorisation error"
+          },
+          {
+            "keyword": "And",
+            "text": "bob's resource is unchanged"
+          }
+        ],
+        "examples": null
+      }
+    ],
+    "edge_cases": [
+      {
+        "description": "Double submission (double click, client retry, flaky network)",
+        "risk": "Duplicate side effects such as double charges or duplicate records.",
+        "covered_by": [
+          "Repeating the action in quick succession applies it once"
+        ]
+      },
+      {
+        "description": "Insecure direct object reference",
+        "risk": "Changing an identifier in the request exposes or alters another user's data.",
+        "covered_by": [
+          "A user cannot act on another user's resources"
+        ]
+      }
+    ],
+    "definition_of_done": [
+      "Every acceptance criterion is covered by at least one passing automated scenario",
+      "All @high priority scenarios run in CI on every pull request",
+      "Negative and security scenarios assert both the error and the absence of side effects",
+      "Open questions are answered by the product owner and reflected in the story",
+      "No open critical or major defects against this story"
+    ],
+    "open_questions": [
+      "Are there limits (rates, sizes, amounts) not stated in the story?"
+    ]
+  },
+  "quality": {
+    "overall": 72,
+    "criteria": [
+      {
+        "name": "Coverage",
+        "score": 92,
+        "weight": 0.4,
+        "details": "6/6 acceptance criteria covered; 3/4 scenario types present"
+      },
+      {
+        "name": "Specificity",
+        "score": 30,
+        "weight": 0.35,
+        "details": "33/55 steps use vague wording; 5/24 assertions are concrete"
+      },
+      {
+        "name": "Gherkin Syntax",
+        "score": 100,
+        "weight": 0.25,
+        "details": "parsed by the Cucumber Gherkin parser; 0 style issue(s)"
+      }
+    ],
+    "findings": [
+      {
+        "criterion": "Coverage",
+        "message": "no boundary scenario in the suite"
+      },
+      {
+        "criterion": "Specificity",
+        "message": "vague step: \"the preconditions for AC-1 are met\""
+      },
+      {
+        "criterion": "Specificity",
+        "message": "vague step: \"the user completes the flow described in AC-1\""
+      },
+      {
+        "criterion": "Specificity",
+        "message": "vague step: \"POST /auth/login with a registered email and correct password returns 200 and a JWT access token\""
+      },
+      {
+        "criterion": "Specificity",
+        "message": "vague step: \"the preconditions for AC-1 are not met\""
+      },
+      {
+        "criterion": "Specificity",
+        "message": "vague step: \"the user attempts the flow described in AC-1\""
+      },
+      {
+        "criterion": "Specificity",
+        "message": "vague step: \"the attempt is rejected with an error message\""
+      },
+      {
+        "criterion": "Specificity",
+        "message": "vague step: \"the preconditions for AC-2 are met\""
+      },
+      {
+        "criterion": "Specificity",
+        "message": "vague step: \"the user completes the flow described in AC-2\""
+      },
+      {
+        "criterion": "Specificity",
+        "message": "only 5/24 assertions contain a concrete value (number, quoted text, status code or <placeholder>)"
+      }
+    ],
+    "uncovered_criteria": [],
+    "missing_edge_cases": [
+      {
+        "description": "Expired, revoked, reused or tampered tokens",
+        "rationale": "Token validation gaps are a common authentication bypass.",
+        "suggested_type": "security"
+      },
+      {
+        "description": "Empty, whitespace-only, very long and Unicode/emoji input",
+        "rationale": "Input handling defects surface as crashes, truncation or injection.",
+        "suggested_type": "edge_case"
+      }
+    ],
+    "reviewer_summary": "Offline mock reviewer: no language-model review was performed. Scores and suggestions come from the deterministic rule-based critic."
+  },
+  "provider": "mock",
+  "model": "rule-based-v1",
+  "attempts": 1
+}

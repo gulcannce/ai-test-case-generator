@@ -1,0 +1,572 @@
+{
+  "story": {
+    "title": "Energy system and in-app energy purchase",
+    "narrative": "As a player of a mobile puzzle game\nI want my energy to refill over time and to be able to buy energy packs\nSo that I can keep playing without long interruptions",
+    "acceptance_criteria": [
+      {
+        "id": "AC-1",
+        "text": "Starting a level costs 1 energy; a level cannot be started with 0 energy"
+      },
+      {
+        "id": "AC-2",
+        "text": "Energy refills by 1 point every 20 minutes up to a maximum of 5"
+      },
+      {
+        "id": "AC-3",
+        "text": "Refill continues while the app is closed, based on server time"
+      },
+      {
+        "id": "AC-4",
+        "text": "Buying the \"Energy Pack\" in-app product adds 10 energy, which may exceed the maximum"
+      },
+      {
+        "id": "AC-5",
+        "text": "Energy is granted only after the store purchase is verified by the server"
+      },
+      {
+        "id": "AC-6",
+        "text": "A purchase that fails or is cancelled in the store grants no energy and shows a message"
+      }
+    ],
+    "notes": ""
+  },
+  "suite": {
+    "feature_name": "Energy system and in-app energy purchase",
+    "feature_description": "As a player of a mobile puzzle game\nI want my energy to refill over time and to be able to buy energy packs\nSo that I can keep playing without long interruptions",
+    "scenarios": [
+      {
+        "name": "AC-1 — Starting a level costs 1 energy; a level cannot be started…",
+        "type": "positive",
+        "priority": "high",
+        "covers": [
+          "AC-1"
+        ],
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "the preconditions for AC-1 are met"
+          },
+          {
+            "keyword": "When",
+            "text": "the user completes the flow described in AC-1"
+          },
+          {
+            "keyword": "Then",
+            "text": "starting a level costs 1 energy; a level cannot be started with 0 energy"
+          }
+        ],
+        "examples": null
+      },
+      {
+        "name": "AC-1 — rule holds when the flow is attempted incorrectly",
+        "type": "negative",
+        "priority": "medium",
+        "covers": [
+          "AC-1"
+        ],
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "the preconditions for AC-1 are not met"
+          },
+          {
+            "keyword": "When",
+            "text": "the user attempts the flow described in AC-1"
+          },
+          {
+            "keyword": "Then",
+            "text": "the attempt is rejected with an error message"
+          },
+          {
+            "keyword": "And",
+            "text": "no state is changed"
+          }
+        ],
+        "examples": null
+      },
+      {
+        "name": "AC-2 — Energy refills by 1 point every 20 minutes up to a maximum…",
+        "type": "positive",
+        "priority": "high",
+        "covers": [
+          "AC-2"
+        ],
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "the preconditions for AC-2 are met"
+          },
+          {
+            "keyword": "When",
+            "text": "the user completes the flow described in AC-2"
+          },
+          {
+            "keyword": "Then",
+            "text": "energy refills by 1 point every 20 minutes up to a maximum of 5"
+          }
+        ],
+        "examples": null
+      },
+      {
+        "name": "AC-2 — rule holds when the flow is attempted incorrectly",
+        "type": "negative",
+        "priority": "medium",
+        "covers": [
+          "AC-2"
+        ],
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "the preconditions for AC-2 are not met"
+          },
+          {
+            "keyword": "When",
+            "text": "the user attempts the flow described in AC-2"
+          },
+          {
+            "keyword": "Then",
+            "text": "the attempt is rejected with an error message"
+          },
+          {
+            "keyword": "And",
+            "text": "no state is changed"
+          }
+        ],
+        "examples": null
+      },
+      {
+        "name": "AC-2 — boundary values around 5",
+        "type": "boundary",
+        "priority": "high",
+        "covers": [
+          "AC-2"
+        ],
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "AC-2 sets a maximum of 5"
+          },
+          {
+            "keyword": "When",
+            "text": "the measured value is <value>"
+          },
+          {
+            "keyword": "Then",
+            "text": "AC-2 is <result>"
+          }
+        ],
+        "examples": {
+          "headers": [
+            "value",
+            "result"
+          ],
+          "rows": [
+            [
+              "4",
+              "satisfied"
+            ],
+            [
+              "5",
+              "satisfied"
+            ],
+            [
+              "6",
+              "violated"
+            ]
+          ]
+        }
+      },
+      {
+        "name": "AC-3 — Refill continues while the app is closed, based on server t…",
+        "type": "positive",
+        "priority": "high",
+        "covers": [
+          "AC-3"
+        ],
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "the preconditions for AC-3 are met"
+          },
+          {
+            "keyword": "When",
+            "text": "the user completes the flow described in AC-3"
+          },
+          {
+            "keyword": "Then",
+            "text": "refill continues while the app is closed, based on server time"
+          }
+        ],
+        "examples": null
+      },
+      {
+        "name": "AC-3 — rule holds when the flow is attempted incorrectly",
+        "type": "negative",
+        "priority": "medium",
+        "covers": [
+          "AC-3"
+        ],
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "the preconditions for AC-3 are not met"
+          },
+          {
+            "keyword": "When",
+            "text": "the user attempts the flow described in AC-3"
+          },
+          {
+            "keyword": "Then",
+            "text": "the attempt is rejected with an error message"
+          },
+          {
+            "keyword": "And",
+            "text": "no state is changed"
+          }
+        ],
+        "examples": null
+      },
+      {
+        "name": "AC-4 — Buying the \"Energy Pack\" in-app product adds 10 energy, whi…",
+        "type": "positive",
+        "priority": "high",
+        "covers": [
+          "AC-4"
+        ],
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "the preconditions for AC-4 are met"
+          },
+          {
+            "keyword": "When",
+            "text": "the user completes the flow described in AC-4"
+          },
+          {
+            "keyword": "Then",
+            "text": "buying the \"Energy Pack\" in-app product adds 10 energy, which may exceed the maximum"
+          }
+        ],
+        "examples": null
+      },
+      {
+        "name": "AC-4 — rule holds when the flow is attempted incorrectly",
+        "type": "negative",
+        "priority": "medium",
+        "covers": [
+          "AC-4"
+        ],
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "the preconditions for AC-4 are not met"
+          },
+          {
+            "keyword": "When",
+            "text": "the user attempts the flow described in AC-4"
+          },
+          {
+            "keyword": "Then",
+            "text": "the attempt is rejected with an error message"
+          },
+          {
+            "keyword": "And",
+            "text": "no state is changed"
+          }
+        ],
+        "examples": null
+      },
+      {
+        "name": "AC-5 — Energy is granted only after the store purchase is verified…",
+        "type": "positive",
+        "priority": "high",
+        "covers": [
+          "AC-5"
+        ],
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "the preconditions for AC-5 are met"
+          },
+          {
+            "keyword": "When",
+            "text": "the user completes the flow described in AC-5"
+          },
+          {
+            "keyword": "Then",
+            "text": "energy is granted only after the store purchase is verified by the server"
+          }
+        ],
+        "examples": null
+      },
+      {
+        "name": "AC-5 — rule holds when the flow is attempted incorrectly",
+        "type": "negative",
+        "priority": "medium",
+        "covers": [
+          "AC-5"
+        ],
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "the preconditions for AC-5 are not met"
+          },
+          {
+            "keyword": "When",
+            "text": "the user attempts the flow described in AC-5"
+          },
+          {
+            "keyword": "Then",
+            "text": "the attempt is rejected with an error message"
+          },
+          {
+            "keyword": "And",
+            "text": "no state is changed"
+          }
+        ],
+        "examples": null
+      },
+      {
+        "name": "AC-6 — A purchase that fails or is cancelled in the store grants n…",
+        "type": "positive",
+        "priority": "high",
+        "covers": [
+          "AC-6"
+        ],
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "the preconditions for AC-6 are met"
+          },
+          {
+            "keyword": "When",
+            "text": "the user completes the flow described in AC-6"
+          },
+          {
+            "keyword": "Then",
+            "text": "a purchase that fails or is cancelled in the store grants no energy and shows a message"
+          }
+        ],
+        "examples": null
+      },
+      {
+        "name": "AC-6 — rule holds when the flow is attempted incorrectly",
+        "type": "negative",
+        "priority": "medium",
+        "covers": [
+          "AC-6"
+        ],
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "the preconditions for AC-6 are not met"
+          },
+          {
+            "keyword": "When",
+            "text": "the user attempts the flow described in AC-6"
+          },
+          {
+            "keyword": "Then",
+            "text": "the attempt is rejected with an error message"
+          },
+          {
+            "keyword": "And",
+            "text": "no state is changed"
+          }
+        ],
+        "examples": null
+      },
+      {
+        "name": "Repeating the action in quick succession applies it once",
+        "type": "edge_case",
+        "priority": "medium",
+        "covers": [
+          "AC-1"
+        ],
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "the user is ready to complete \"Energy system and in-app energy purchase\""
+          },
+          {
+            "keyword": "When",
+            "text": "the user triggers the same action twice within 1 second"
+          },
+          {
+            "keyword": "Then",
+            "text": "the action is applied exactly once"
+          },
+          {
+            "keyword": "And",
+            "text": "the second request receives the same result as the first"
+          }
+        ],
+        "examples": null
+      },
+      {
+        "name": "Unauthenticated access is rejected",
+        "type": "security",
+        "priority": "high",
+        "covers": [
+          "AC-1"
+        ],
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "a client without a valid session or token"
+          },
+          {
+            "keyword": "When",
+            "text": "the client calls the \"Energy system and in-app energy purchase\" flow directly"
+          },
+          {
+            "keyword": "Then",
+            "text": "access is denied with an authentication error"
+          },
+          {
+            "keyword": "And",
+            "text": "no data from any account is returned"
+          }
+        ],
+        "examples": null
+      },
+      {
+        "name": "A user cannot act on another user's resources",
+        "type": "security",
+        "priority": "high",
+        "covers": [
+          "AC-1"
+        ],
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "user \"alice\" is signed in"
+          },
+          {
+            "keyword": "And",
+            "text": "a resource owned by user \"bob\" exists"
+          },
+          {
+            "keyword": "When",
+            "text": "alice repeats the flow with bob's resource identifier"
+          },
+          {
+            "keyword": "Then",
+            "text": "access is denied with an authorisation error"
+          },
+          {
+            "keyword": "And",
+            "text": "bob's resource is unchanged"
+          }
+        ],
+        "examples": null
+      }
+    ],
+    "edge_cases": [
+      {
+        "description": "Values just around the limit in AC-2",
+        "risk": "Off-by-one comparisons (< vs <=) are a common source of defects.",
+        "covered_by": [
+          "AC-2 — boundary values around 5"
+        ]
+      },
+      {
+        "description": "Double submission (double click, client retry, flaky network)",
+        "risk": "Duplicate side effects such as double charges or duplicate records.",
+        "covered_by": [
+          "Repeating the action in quick succession applies it once"
+        ]
+      },
+      {
+        "description": "Insecure direct object reference",
+        "risk": "Changing an identifier in the request exposes or alters another user's data.",
+        "covered_by": [
+          "A user cannot act on another user's resources"
+        ]
+      }
+    ],
+    "definition_of_done": [
+      "Every acceptance criterion is covered by at least one passing automated scenario",
+      "All @high priority scenarios run in CI on every pull request",
+      "Negative and security scenarios assert both the error and the absence of side effects",
+      "Open questions are answered by the product owner and reflected in the story",
+      "No open critical or major defects against this story"
+    ],
+    "open_questions": [
+      "Are there limits (rates, sizes, amounts) not stated in the story?"
+    ]
+  },
+  "quality": {
+    "overall": 76,
+    "criteria": [
+      {
+        "name": "Coverage",
+        "score": 100,
+        "weight": 0.4,
+        "details": "6/6 acceptance criteria covered; 4/4 scenario types present"
+      },
+      {
+        "name": "Specificity",
+        "score": 30,
+        "weight": 0.35,
+        "details": "32/58 steps use vague wording; 4/25 assertions are concrete"
+      },
+      {
+        "name": "Gherkin Syntax",
+        "score": 100,
+        "weight": 0.25,
+        "details": "parsed by the Cucumber Gherkin parser; 0 style issue(s)"
+      }
+    ],
+    "findings": [
+      {
+        "criterion": "Specificity",
+        "message": "vague step: \"the preconditions for AC-1 are met\""
+      },
+      {
+        "criterion": "Specificity",
+        "message": "vague step: \"the user completes the flow described in AC-1\""
+      },
+      {
+        "criterion": "Specificity",
+        "message": "vague step: \"the preconditions for AC-1 are not met\""
+      },
+      {
+        "criterion": "Specificity",
+        "message": "vague step: \"the user attempts the flow described in AC-1\""
+      },
+      {
+        "criterion": "Specificity",
+        "message": "vague step: \"the attempt is rejected with an error message\""
+      },
+      {
+        "criterion": "Specificity",
+        "message": "vague step: \"the preconditions for AC-2 are met\""
+      },
+      {
+        "criterion": "Specificity",
+        "message": "vague step: \"the user completes the flow described in AC-2\""
+      },
+      {
+        "criterion": "Specificity",
+        "message": "vague step: \"the preconditions for AC-2 are not met\""
+      },
+      {
+        "criterion": "Specificity",
+        "message": "only 4/25 assertions contain a concrete value (number, quoted text, status code or <placeholder>)"
+      }
+    ],
+    "uncovered_criteria": [],
+    "missing_edge_cases": [
+      {
+        "description": "Clock and time-zone changes (device clock moved, DST switch, midnight rollover)",
+        "rationale": "Time-based rules are easy to exploit or break by changing the clock.",
+        "suggested_type": "edge_case"
+      }
+    ],
+    "reviewer_summary": "Offline mock reviewer: no language-model review was performed. Scores and suggestions come from the deterministic rule-based critic."
+  },
+  "provider": "mock",
+  "model": "rule-based-v1",
+  "attempts": 1
+}
