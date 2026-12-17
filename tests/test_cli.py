@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 
 import pytest
 from typer.testing import CliRunner
@@ -9,6 +10,13 @@ from tcgen.cli import app
 from tests.conftest import STORY_MD
 
 runner = CliRunner()
+
+
+def _plain(text: str) -> str:
+    """Strip ANSI codes and Rich box drawing, collapse wrapping (CI renders usage errors in color)."""
+    text = re.sub(r"\x1b\[[0-9;]*m", "", text)
+    text = re.sub(r"[│╭╮╰╯─]", " ", text)
+    return " ".join(text.split())
 
 
 @pytest.fixture
@@ -58,7 +66,7 @@ def test_requires_exactly_one_input(args, tmp_path):
         args = ["--input", str(tmp_path / "x.md"), "--text", "y"]
     res = runner.invoke(app, ["generate", "--mock", *args])
     assert res.exit_code == 2
-    assert "exactly one of --input or --text" in res.output
+    assert "exactly one of --input or --text" in _plain(res.output)
 
 
 def test_missing_file():
